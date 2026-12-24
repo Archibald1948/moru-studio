@@ -11,7 +11,10 @@ export class Webcam {
   private landmarker: FaceLandmarker | null = null
   private lastTime = -1; private stamp = 0; private closed = false
   onEnded: (() => void) | null = null
-  constructor() { this.video.playsInline = true; this.video.muted = true }
+  constructor() { this.video.playsInline = true; this.video.muted = true
+    // 화면에서 떼어 내면 브라우저가 영상을 멈춘다. 내 모습을 숨겨도 추적이 이어지게 다시 튼다.
+    this.video.addEventListener('pause', () => { if (!this.closed && this.stream) void this.video.play().catch(() => {}) })
+  }
 
   async start(deviceId?: string) {
     try {
