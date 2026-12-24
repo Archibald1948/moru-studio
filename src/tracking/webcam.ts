@@ -19,7 +19,7 @@ export class Webcam {
   async start(deviceId?: string) {
     try {
       this.stream = await navigator.mediaDevices.getUserMedia({
-        audio: false, video: { width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 30 }, ...(deviceId ? { deviceId: { exact: deviceId } } : { facingMode: 'user' }) },
+        audio: false, video: { width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 60 }, ...(deviceId ? { deviceId: { exact: deviceId } } : { facingMode: 'user' }) },
       })
     } catch (e) {
       const n = (e as DOMException).name
