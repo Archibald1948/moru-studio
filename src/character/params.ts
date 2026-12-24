@@ -192,14 +192,14 @@ const is = (key: string, ...v: Value[]) => (s: Spec) => v.includes(s[key])
 // ── 귀 ────────────────────────────────────────────
 {
   const on = not('ears.style', 'none')
-  const animal = not('ears.style', 'none', 'human')
+  const animal = not('ears.style', 'none', 'human', 'elf')
   const a = section('ears', '귀')
-  a.choice('style', '귀 모양', [['none', '없음'], ['human', '사람'], ['bear', '곰'], ['cat', '고양이'], ['bunny', '토끼'], ['horn', '뿔']], 'human')
+  a.choice('style', '귀 모양', [['none', '없음'], ['human', '사람'], ['bear', '곰'], ['cat', '고양이'], ['bunny', '토끼'], ['fox', '여우'], ['dog', '강아지'], ['mouse', '생쥐'], ['elf', '요정'], ['horn', '뿔'], ['ram', '양 뿔'], ['deer', '사슴 뿔'], ['unicorn', '유니콘'], ['feeler', '더듬이']], 'human')
   a.num('size', '크기', 0.5, 1.8, 1, on)
   a.num('spread', '벌어짐', 0, 1, 0.5, animal)
   a.bool('own', '색 따로 정하기', false, on)
   a.color('color', '귀 색', '#6b3a2a', (s) => on(s) && s['ears.own'] === true)
-  a.color('inner', '귀 안쪽 색', '#f0a08c', not('ears.style', 'none', 'horn'))
+  a.color('inner', '귀 안쪽 색', '#f0a08c', not('ears.style', 'none', 'horn', 'ram', 'deer', 'dog'))
 }
 // ── 옷 ────────────────────────────────────────────
 {
