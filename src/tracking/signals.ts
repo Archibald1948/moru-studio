@@ -80,15 +80,18 @@ export function mirrorPose(p: Pose): Pose {
   }
 }
 
-const FAST = new Set<keyof Pose>(['blinkL', 'blinkR', 'jaw'])
+const FAST = new Set<keyof Pose>(['blinkL', 'blinkR'])
 const SLOW = new Set<keyof Pose>(['yaw', 'pitch', 'roll', 'x', 'y', 'z'])
-/** 프레임 속도와 무관한 부드럽게 하기. amount 0은 즉시, 1은 가장 부드럽다. */
+export const MOUTH = new Set<keyof Pose>(['jaw', 'smileL', 'smileR', 'frown', 'pucker', 'funnel', 'stretch', 'press', 'mouthX', 'puff'])
+/** 입 빠르기 0~1 → 따라가는 데 걸리는 시간(초). 말소리는 음절이 짧아 고개보다 훨씬 빨라야 한다. */
+export const mouthTau = (speed: number) => 0.06 * Math.pow(0.1, speed)
+/** 프레임 속도와 무관한 부드럽게 하기. amount 0은 즉시, 1은 가장 부드럽다. mouth는 입만 따로 정하는 시간이다. */
 export class Smoother {
   readonly value = neutralPose()
-  step(target: Pose, dt: number, amount: number) {
+  step(target: Pose, dt: number, amount: number, mouth: number) {
     for (const k of POSE_KEYS) {
       const base = FAST.has(k) ? 0.018 : SLOW.has(k) ? 0.075 : 0.045
-      const tau = base * (0.15 + amount * 1.7)
+      const tau = MOUTH.has(k) ? mouth : base * (0.15 + amount * 1.7)
       this.value[k] += (target[k] - this.value[k]) * (1 - Math.exp(-dt / tau))
     }
     return this.value
