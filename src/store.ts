@@ -27,6 +27,8 @@ interface State extends Snapshot {
   saved: Saved[]; stage: StageSettings
   camera: CameraState; problem: CameraProblem | null; expression: string
   set: (key: string, v: Value) => void
+  /** 여러 항목을 한 단계로 바꾼다. */
+  apply: (patch: Spec) => void
   resetGroup: (g: GroupId) => void
   replace: (name: string, spec: Spec, id?: string) => void
   rename: (name: string) => void
@@ -55,6 +57,10 @@ export const useStore = create<State>((set, get) => {
     set: (key, v) => {
       const ok = sanitizeValue(key, v)
       if (ok !== undefined && ok !== get().spec[key]) change({ spec: { ...get().spec, [key]: ok } }, key)
+    },
+    apply: (patch) => {
+      const ok = Object.entries(patch).flatMap(([k, v]) => { const x = sanitizeValue(k, v); return x === undefined ? [] : [[k, x] as const] })
+      if (ok.some(([k, v]) => get().spec[k] !== v)) change({ spec: { ...get().spec, ...Object.fromEntries(ok) } })
     },
     resetGroup: (g) => change({ spec: { ...get().spec, ...Object.fromEntries(PARAMS.filter((p) => p.group === g).map((p) => [p.key, p.def])) } }),
     replace: (name, spec, id) => change({ name, spec, currentId: id }),
