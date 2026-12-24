@@ -31,7 +31,10 @@ export interface NumParam extends Base { type: 'num'; min: number; max: number; 
 export interface ColorParam extends Base { type: 'color'; def: string }
 export interface ChoiceParam extends Base { type: 'choice'; options: [string, string][]; def: string }
 export interface BoolParam extends Base { type: 'bool'; def: boolean }
-export type Param = NumParam | ColorParam | ChoiceParam | BoolParam
+/** 그림 한 장. 값은 data URL이고 비어 있으면 그림이 없다. */
+export interface ImageParam extends Base { type: 'image'; def: string }
+export const ART_LIMIT = 200_000
+export type Param = NumParam | ColorParam | ChoiceParam | BoolParam | ImageParam
 
 export const PARAMS: Param[] = []
 
@@ -49,6 +52,7 @@ function section(group: GroupId, name: string, sectionWhen?: (s: Spec) => boolea
       void PARAMS.push({ ...base(key, label, when), type: 'choice', options, def }),
     bool: (key: string, label: string, def: boolean, when?: (s: Spec) => boolean) =>
       void PARAMS.push({ ...base(key, label, when), type: 'bool', def }),
+    image: (key: string, label: string) => void PARAMS.push({ ...base(key, label), type: 'image', def: '' }),
   }
 }
 const not = (key: string, ...v: Value[]) => (s: Spec) => !v.includes(s[key])
@@ -148,6 +152,15 @@ const is = (key: string, ...v: Value[]) => (s: Spec) => v.includes(s[key])
   c.color('markColor', '포인트 색', '#f4c542', not('makeup.mark', 'none', 'mole'))
   c.num('markX', '좌우 위치', -0.7, 0.7, 0.42, not('makeup.mark', 'none'))
   c.num('markY', '위아래 위치', -0.6, 0.5, -0.3, not('makeup.mark', 'none'))
+  const d = section('makeup', '얼굴 그림'), art = not('makeup.art', '')
+  d.image('art', '그림 올리기')
+  d.num('artSize', '그림 크기', 0.1, 2.6, 0.6, art)
+  d.num('artX', '그림 좌우 위치', -0.9, 0.9, 0, art)
+  d.num('artY', '그림 위아래 위치', -0.9, 0.9, 0.35, art)
+  d.num('artTurn', '그림 기울기', -Math.PI, Math.PI, 0, art)
+  d.num('artAlpha', '그림 진하기', 0.1, 1, 1, art)
+  d.bool('artMirror', '반대쪽에도 똑같이', false, art)
+  d.bool('artOver', '눈과 입 위에 그리기', false, art)
 }
 // ── 머리 ───────────────────────────────────────────
 {
