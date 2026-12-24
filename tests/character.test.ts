@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { GROUPS, PARAMS, defaultSpec, type Spec } from '../src/character/params'
-import { completeSpec, parseFile, randomize, sanitizeValue, STARTERS, toFile } from '../src/character/spec'
+import { randomize } from '../src/character/random'
+import { completeSpec, parseFile, sanitizeValue, toFile } from '../src/character/spec'
+import { STARTERS } from '../src/character/starters'
 import { headShape, solveFront } from '../src/character/surface'
 
 const rng = (seed: number) => () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296 }
