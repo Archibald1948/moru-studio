@@ -32,17 +32,21 @@ export function withDeform<T extends THREE.Material>(mat: T, u: DeformUniforms, 
   return mat
 }
 
-/** 뿌리에서 끝으로 색이 넘어가는 머리카락 재질 */
-export function hairMaterial(root: string, tip: string, gloss: number) {
+/** 머리카락 재질. mix는 끝 색을 어디에 섞을지: 끝, 반쪽, 브릿지, 안쪽, 앞머리 */
+export function hairMaterial(root: string, tip: string, gloss: number, mix = 'tip') {
   const mat = vinyl('#ffffff', gloss, { vertexColors: true })
   const a = new THREE.Color(root), b = new THREE.Color(tip)
+  const at = (u: number, t: number, x: number, y: number) => {
+    const az = Math.abs(u - 0.5) * 2 // 정면 0, 뒤 1
+    if (mix === 'half') return x > 0 ? 1 : 0
+    if (mix === 'streak') return Math.cos(u * Math.PI * 2 * 7) > 0.62 ? 1 : 0
+    if (mix === 'front') return az < 0.3 ? 1 - Math.max(0, (az - 0.24) / 0.06) : 0
+    if (mix === 'low') return Math.min(1, Math.max(0, (-0.16 - y) / 0.07))
+    return Math.min(1, Math.max(0, (t - 0.35) / 0.6))
+  }
   const paint = (g: THREE.BufferGeometry) => {
-    const uv = g.attributes.uv, n = uv.count, col = new Float32Array(n * 3), c = new THREE.Color()
-    for (let i = 0; i < n; i++) {
-      const t = uv.getY(i)
-      c.copy(a).lerp(b, Math.min(1, Math.max(0, (t - 0.35) / 0.6)))
-      c.toArray(col, i * 3)
-    }
+    const uv = g.attributes.uv, pos = g.attributes.position, n = uv.count, col = new Float32Array(n * 3), c = new THREE.Color()
+    for (let i = 0; i < n; i++) c.copy(a).lerp(b, at(uv.getX(i), uv.getY(i), pos.getX(i), pos.getY(i))).toArray(col, i * 3)
     g.setAttribute('color', new THREE.BufferAttribute(col, 3))
     return g
   }
