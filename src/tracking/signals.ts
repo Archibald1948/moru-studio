@@ -4,7 +4,7 @@ export type Shapes = Record<string, number>
 /** 무표정일 때의 기준값. 사람마다 다른 눈 크기, 입꼬리, 카메라 각도를 지운다. */
 export interface Calibration { shapes: Shapes; yaw: number; pitch: number; roll: number; x: number; y: number; z: number }
 export interface RawFrame { shapes: Shapes; matrix: ArrayLike<number> }
-export interface MapOptions { mirror: boolean; gaze: number; lockGaze: boolean; flipGazeX: boolean }
+export interface MapOptions { mirror: boolean; gaze: number; lockGaze: boolean; flipGazeX: boolean; tilt?: number }
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 
@@ -62,7 +62,7 @@ export function toPose(raw: RawFrame, cal: Calibration | null, o: MapOptions): P
     p.gazeY = clamp(((v('eyeLookUp' + L) + v('eyeLookUp' + R)) / 2 - (v('eyeLookDown' + L) + v('eyeLookDown' + R)) / 2) * o.gaze * 1.3, -1, 1)
   }
   p.yaw = clamp(h.yaw - (cal?.yaw ?? 0), -1.1, 1.1)
-  p.pitch = clamp(h.pitch - (cal?.pitch ?? 0), -0.8, 0.8)
+  p.pitch = clamp(h.pitch - (cal?.pitch ?? 0) + (o.tilt ?? 0), -0.8, 0.8)
   p.roll = clamp(h.roll - (cal?.roll ?? 0), -0.8, 0.8)
   if (cal) {
     p.x = clamp((h.x - cal.x) / 14, -1, 1); p.y = clamp((h.y - cal.y) / 12, -1, 1); p.z = clamp((h.z - cal.z) / 25, -1, 1)
