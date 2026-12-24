@@ -51,8 +51,13 @@ p { word-break: keep-all; }
 .leave { bottom: 20px; opacity: 0; transition: opacity 160ms ease; }
 .stage:has(.leave:hover) .leave, .leave:focus-visible { opacity: 1; }
 @media (hover: none) { .leave { opacity: 0.85; } }
-.self { position: absolute; z-index: 1; left: 16px; bottom: 16px; width: 144px; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: var(--sunken); }
+.self { --gap: 16px; position: absolute; z-index: 1; width: 144px; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: var(--sunken); }
 .self video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.self[data-size='s'] { width: 96px; } .self[data-size='l'] { width: 240px; }
+.self[data-round='true'] { aspect-ratio: 1; border-radius: 50%; }
+.self[data-corner^='t'] { top: var(--gap); } .self[data-corner^='b'] { bottom: var(--gap); }
+.self[data-corner$='l'] { left: var(--gap); } .self[data-corner$='r'] { right: var(--gap); }
+.icon.self-toggle[aria-pressed='true'] { color: var(--accent); }
 .self[data-mirror='true'] video { transform: scaleX(-1); }
 
 .performer { grid-area: performer; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: var(--raised); border-top: 1px solid var(--line); min-width: 0; }
@@ -130,7 +135,8 @@ p { word-break: keep-all; }
   .top { gap: 8px; padding: 0 10px; } .top h1 { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   .name { flex: 1; width: 0; font-size: 16px; } .top-actions { gap: 2px; } .top .button { padding: 0 10px; margin-left: 4px; }
   .performer { padding: 0 10px; } .performer .button span { display: none; } .performer .button { width: 44px; padding: 0; flex: none; }
-  .self { width: 96px; left: 10px; bottom: 10px; }
+  .self { --gap: 10px; width: 96px; } .self[data-size='s'] { width: 68px; } .self[data-size='l'] { width: 136px; }
+  .self-toggle { display: none; }
   .panel { grid-template: 60px minmax(0, 1fr) / minmax(0, 1fr); border-left: 0; border-top: 1px solid var(--line); }
   .rail { flex-direction: row; overflow-x: auto; padding: 3px 8px; border-right: 0; border-bottom: 1px solid var(--line); }
   .rail button { flex-basis: 60px; } .rail [data-gap] { margin: 0; }
