@@ -1,0 +1,24 @@
+/* 멀티캠 경계선 */
+.split { position: absolute; inset: 0; pointer-events: none; }
+.split::before, .split[data-split='4']::after { content: ''; position: absolute; background: var(--raised); }
+.split::before { left: calc(50% - 1px); width: 2px; top: 0; bottom: 0; }
+.split[data-split='4']::after { top: calc(50% - 1px); height: 2px; left: 0; right: 0; }
+.stage { container-type: size; }
+@container (max-aspect-ratio: 1/1) { .split[data-split='2']::before { left: 0; right: 0; width: auto; top: calc(50% - 1px); bottom: auto; height: 2px; } }
+
+.icon[aria-pressed='true'] { background: var(--accent-soft); color: var(--accent); }
+.icon[data-recording='true'], .button[data-recording='true'], .icon[data-recording='true']:hover:not(:disabled) { background: var(--danger); color: var(--on-danger); }
+.button[data-recording='true'] { font-variant-numeric: tabular-nums; }
+
+.takes { display: grid; gap: 4px; padding: 0; list-style: none; }
+.takes li { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 2px 6px 2px 2px; border-radius: 10px; }
+.takes li[data-current='true'] { background: var(--sunken); }
+.takes li > span { flex: 1; min-width: 0; font-weight: 550; }
+.takes time { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.takes .quiet { margin: 0; }
+
+.image-field { display: grid; gap: 8px; }
+.image-row { display: flex; align-items: center; gap: 8px; }
+.image-row .button { flex: 1; }
+.image-row .quiet { margin: 0; white-space: nowrap; }
+.image-row img { width: 40px; height: 40px; flex: none; object-fit: contain; border-radius: 10px; background: var(--sunken); }
