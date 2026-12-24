@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { heart, oval, star, type Ctx } from './face/draw'
 
 export const vinyl = (color: THREE.ColorRepresentation, gloss = 0.3, extra: THREE.MeshPhysicalMaterialParameters = {}) =>
   new THREE.MeshPhysicalMaterial({
@@ -55,6 +56,16 @@ export function patternTexture(kind: string, base: string, mark: string, scale: 
   if (kind === 'stripe') c.fillRect(0, 0, 128, 52)
   if (kind === 'dot') for (const [x, y] of [[32, 32], [96, 96]]) { c.beginPath(); c.arc(x, y, 15, 0, 7); c.fill() }
   if (kind === 'check') { c.globalAlpha = 0.5; c.fillRect(0, 0, 64, 128); c.fillRect(0, 0, 128, 64) }
+  if (kind === 'pin') for (const x of [16, 80]) c.fillRect(x, 0, 12, 128)
+  if (kind === 'gingham') { c.globalAlpha = 0.45; for (const i of [0, 64]) { c.fillRect(i, 0, 32, 128); c.fillRect(0, i, 128, 32) } }
+  if (kind === 'heart' || kind === 'star' || kind === 'flower') for (const [x, y] of [[32, 32], [96, 96]]) {
+    // 캔버스는 아래가 +라서 뒤집어 그린다.
+    c.save(); c.translate(x, y); c.scale(1, -1)
+    if (kind === 'heart') { heart(c as Ctx, 0, 0, 13); c.fill() } else if (kind === 'star') { star(c as Ctx, 0, 0, 19); c.fill() }
+    else { for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2; oval(c as Ctx, Math.sin(a) * 10, Math.cos(a) * 10, 8, 8); c.fill() } c.fillStyle = base; oval(c as Ctx, 0, 0, 5, 5); c.fill(); c.fillStyle = mark }
+    c.restore()
+  }
+  if (kind === 'argyle') { c.globalAlpha = 0.55; for (const [x, y] of [[32, 64], [96, 0], [96, 128]]) { c.beginPath(); c.moveTo(x, y - 60); c.lineTo(x + 30, y); c.lineTo(x, y + 60); c.lineTo(x - 30, y); c.fill() } }
   const t = new THREE.CanvasTexture(cv)
   t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8
   const k = 1 / scale
