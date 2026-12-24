@@ -3,6 +3,7 @@
   color-scheme: light dark;
   --surface: #f6f7f8; --raised: #fdfdfe; --sunken: #e9ecee; --line: #d9dee1;
   --text: #1c2124; --muted: #59636a; --accent: #b53813; --on-accent: #fffaf8; --accent-soft: #fbe6df;
+  --danger: #d01c2e; --on-danger: #ffffff;
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
   font-family: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', sans-serif;
   font-size: 14px; line-height: 1.45; color: var(--text); background: var(--surface);
@@ -97,6 +98,7 @@ p { word-break: keep-all; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .card { display: grid; justify-items: center; }
 .card .tile { width: 100%; } .card .quiet { margin: 0; }
+.quiet[data-danger='true'] { background: var(--danger); color: var(--on-danger); font-weight: 600; }
 .tile { display: grid; gap: 5px; justify-items: center; font-size: 12.5px; color: var(--muted); min-width: 0; transition: transform 160ms var(--ease); }
 .thumb { display: block; width: 100%; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--sunken); }
 .thumb img { width: 100%; height: 100%; display: block; }
@@ -117,7 +119,7 @@ p { word-break: keep-all; }
 .error { color: var(--accent); font-size: 13px; }
 
 @media (hover: hover) and (pointer: fine) {
-  .icon:hover:not(:disabled), .quiet:hover, .rail button:not([aria-current]):hover, .expressions button:not([aria-pressed='true']):hover { background: var(--sunken); color: var(--text); }
+  .icon:hover:not(:disabled), .quiet:not([data-danger='true']):hover, .rail button:not([aria-current]):hover, .expressions button:not([aria-pressed='true']):hover { background: var(--sunken); color: var(--text); }
   .tile:hover { color: var(--text); }
 }
 @media (max-width: 1100px) { .app { grid-template-columns: minmax(0, 1fr) 372px; } .expressions { justify-content: flex-start; } }
