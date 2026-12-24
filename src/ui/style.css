@@ -123,6 +123,7 @@ p { word-break: keep-all; }
   .icon:hover:not(:disabled), .quiet:not([data-danger='true']):hover, .rail button:not([aria-current]):hover, .expressions button:not([aria-pressed='true']):hover { background: var(--sunken); color: var(--text); }
   .tile:hover { color: var(--text); }
 }
+@media (min-width: 768px) and (max-height: 900px) { .rail button { flex-basis: 50px; } }
 @media (max-width: 1100px) { .app { grid-template-columns: minmax(0, 1fr) 372px; } .expressions { justify-content: flex-start; } }
 @media (max-width: 767px) {
   .app { grid-template: 52px 42dvh 56px minmax(0, 1fr) / minmax(0, 1fr); grid-template-areas: 'top' 'stage' 'performer' 'panel'; }
