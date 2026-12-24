@@ -1,20 +1,9 @@
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import type { GroupId } from '../character/params'
+import type { LightId } from './settings'
+import { FRAMES, type View } from './shots'
 
-export type LightId = 'soft' | 'bright' | 'warm' | 'cool' | 'drama'
-export type Framing = 'bust' | 'face' | 'wide'
-export interface StageSettings {
-  background: 'color' | 'fade' | 'green' | 'blue'
-  color: string
-  light: LightId; power: number; angle: number
-  framing: Framing
-  mirror: boolean; lockGaze: boolean; flipGazeX: boolean; gaze: number; smooth: number
-}
-export const defaultStage = (): StageSettings => ({
-  background: 'fade', color: '#a9c3c0', light: 'soft', power: 1, angle: 0.4, framing: 'bust',
-  mirror: true, lockGaze: false, flipGazeX: false, gaze: 1, smooth: 0.4,
-})
 export const LIGHTS: Record<LightId, { label: string; key: string; k: number; fill: string; f: number; rim: string; r: number; env: number }> = {
   soft: { label: '부드러운', key: '#fff4e6', k: 2.1, fill: '#dbe8ff', f: 0.55, rim: '#ffffff', r: 1.2, env: 0.62 },
   bright: { label: '환한', key: '#ffffff', k: 2.7, fill: '#ffffff', f: 1.1, rim: '#ffffff', r: 1, env: 0.85 },
@@ -23,13 +12,6 @@ export const LIGHTS: Record<LightId, { label: string; key: string; k: number; fi
   drama: { label: '극적인', key: '#fff0df', k: 3.4, fill: '#5d6b85', f: 0.2, rim: '#ffb48c', r: 3.2, env: 0.16 },
 }
 
-/** 카메라가 바라볼 높이, 보여 줄 세로와 가로 범위, 옆으로 도는 각도 */
-export interface View { y: number; h: number; w: number; yaw: number; pitch: number }
-export const FRAMES: Record<Framing, View> = {
-  bust: { y: -0.12, h: 4.3, w: 3.1, yaw: 0, pitch: 0.03 },
-  face: { y: 0.05, h: 3, w: 2.7, yaw: 0, pitch: 0.02 },
-  wide: { y: -0.3, h: 5.6, w: 4, yaw: 0, pitch: 0.03 },
-}
 export const FOCUS: Record<GroupId, View> = {
   head: { y: 0, h: 3.5, w: 3, yaw: 0.22, pitch: 0.03 },
   eyes: { y: -0.02, h: 2.2, w: 2.1, yaw: 0, pitch: 0 },
