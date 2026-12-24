@@ -97,6 +97,7 @@ p { word-break: keep-all; }
 .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .card { display: grid; justify-items: center; }
+.tiles[data-wide] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .card .tile { width: 100%; } .card .quiet { margin: 0; }
 .quiet[data-danger='true'] { background: var(--danger); color: var(--on-danger); font-weight: 600; }
 .tile { display: grid; gap: 5px; justify-items: center; font-size: 12.5px; color: var(--muted); min-width: 0; transition: transform 160ms var(--ease); }
