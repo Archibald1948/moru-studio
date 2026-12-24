@@ -37,7 +37,7 @@ describe('신호', () => {
   })
   it('부드럽게 하기는 프레임 속도에 좌우되지 않는다', () => {
     const t = { ...neutralPose(), yaw: 1 }, a = new Smoother(), b = new Smoother()
-    for (let i = 0; i < 6; i++) a.step(t, 1 / 60, 0.5); for (let i = 0; i < 3; i++) b.step(t, 1 / 30, 0.5)
+    for (let i = 0; i < 6; i++) a.step(t, 1 / 60, 0.5, 0.01); for (let i = 0; i < 3; i++) b.step(t, 1 / 30, 0.5, 0.01)
     expect(a.value.yaw).toBeCloseTo(b.value.yaw, 6)
   })
 })
