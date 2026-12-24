@@ -1,8 +1,10 @@
 import * as THREE from 'three'
 import { Character } from '../character/character'
+import { artPending } from '../character/face/art'
 import type { Spec } from '../character/params'
 import { EXPRESSIONS, neutralPose } from '../tracking/pose'
-import { Lighting, makeRenderer, placeCamera, type View } from './scene'
+import { Lighting, makeRenderer, placeCamera } from './scene'
+import type { View } from './shots'
 
 /** 선택지마다 실제 캐릭터를 작게 그려 보여 준다. 렌더러 하나가 차례대로 처리하고 결과를 기억한다. */
 const SIZE = 144
@@ -14,6 +16,8 @@ let running = false
 function run() {
   const job = queue.values().next().value
   if (!job) { running = false; return }
+  const wait = artPending(job.spec)
+  if (wait) { void wait.then(() => setTimeout(run, 0)); return }
   queue.delete(job.key)
   if (!rig) {
     const canvas = document.createElement('canvas'); const r = makeRenderer(canvas, false); r.setSize(SIZE, SIZE, false)
@@ -29,8 +33,12 @@ function run() {
   setTimeout(run, 4)
 }
 
+/** 그림처럼 긴 값은 번호로 바꿔 열쇠가 커지지 않게 한다. */
+const ids = new Map<string, number>()
+const short = (v: unknown) => { if (typeof v !== 'string' || v.length < 64) return v; if (!ids.has(v)) ids.set(v, ids.size); return `#${ids.get(v)}` }
+
 export function requestThumb(spec: Spec, view: View, done: (url: string) => void, expression?: string) {
-  const key = Object.values(spec).join('|') + JSON.stringify(view) + (expression ?? '')
+  const key = Object.values(spec).map(short).join('|') + JSON.stringify(view) + (expression ?? '')
   const hit = cache.get(key)
   if (hit) { done(hit); return () => {} }
   const job = queue.get(key) ?? { key, spec, view, expression, done: [] }
